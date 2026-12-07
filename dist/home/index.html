@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#fbfaf7" />
+    <meta name="description" content="Michel Habre is a Computer Science student at Concordia University building web apps and AI-powered tools." />
+    <title>Michel Habre — Portfolio</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #fbfaf7;
+        --ink: #171717;
+        --muted: #6c6a64;
+        --line: #e3e1db;
+        --faint: #f1f0eb;
+        --panel: #fffefa;
+        --accent: #56514a;
+        --max: 1000px;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        font-family: var(--mono);
+      }
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --paper: #141513;
+        --ink: #eeeee9;
+        --muted: #a7a79f;
+        --line: #30312d;
+        --faint: #20211e;
+        --panel: #1b1c19;
+        --accent: #d1cbbb;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font-size: 14px; line-height: 1.75; transition: background .2s ease, color .2s ease; }
+      button, input { font: inherit; }
+      a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+      a:hover { text-decoration-thickness: 2px; }
+      .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+
+      .topbar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(12px); }
+      .topbar-inner { min-height: 65px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px dotted var(--line); }
+      .brand { color: var(--ink); text-decoration: none; white-space: nowrap; }
+      .brand strong { font-weight: 760; }
+      .brand span { color: var(--muted); }
+      .nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 30px); }
+      .nav a, .theme-toggle { color: var(--muted); font-size: 12px; text-decoration: none; }
+      .nav a:hover, .theme-toggle:hover { color: var(--ink); }
+      .nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 8px; }
+      .theme-toggle { width: 31px; height: 31px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; }
+
+      main { padding-bottom: 100px; }
+      .hero { padding: 80px 0 50px; }
+      .version { display: flex; align-items: center; gap: 11px; margin: 0 0 25px; color: var(--muted); font-size: 11px; letter-spacing: .09em; }
+      .version::before { width: 22px; height: 1px; background: var(--ink); content: ""; }
+      h1 { margin: 0; font-size: clamp(68px, 12vw, 134px); line-height: .82; letter-spacing: -.085em; font-weight: 740; }
+      .cursor { display: inline-block; width: .46em; height: .66em; margin-left: .08em; background: var(--ink); vertical-align: -.02em; animation: blink 1.1s steps(2, start) infinite; }
+      @keyframes blink { to { visibility: hidden; } }
+      .role { margin-top: 32px; color: var(--muted); font-size: clamp(22px, 4vw, 38px); line-height: 1.23; letter-spacing: -.055em; }
+      .role span { display: inline-block; padding: 0 6px 2px; background: var(--faint); color: var(--ink); }
+      .bio { max-width: 660px; margin-top: 52px; }
+      .prompt-label { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+      .prompt-label b { color: var(--ink); font-weight: 700; }
+      .bio p { margin: 0 0 13px; }
+      .bio p:last-child { margin-bottom: 0; }
+      .bio a, .inline-link { color: var(--ink); }
+      .location { display: inline-flex; align-items: center; gap: 8px; margin-top: 25px; color: var(--muted); font-size: 12px; }
+      .location::before { width: 6px; height: 6px; border-radius: 50%; background: #6e9874; content: ""; }
+      #about-view { display: none; min-height: calc(100vh - 65px); padding-bottom: 70px; }
+      html[data-view="about"] body > main#home { display: none; }
+      html[data-view="about"] body > main#about-view { display: block; }
+      .about-intro { padding: 64px 0 24px; }
+      .about-intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) 215px; gap: 34px; align-items: start; }
+      .about-intro h1 { font-size: clamp(48px, 9vw, 88px); line-height: .95; }
+      .about-copy { max-width: 720px; margin-top: 30px; color: var(--muted); }
+      .about-copy p { margin: 0 0 14px; }
+      .about-copy strong { color: var(--ink); font-weight: 650; }
+      .about-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+      .about-action { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; border: 1px solid var(--line); border-radius: 5px; padding: 7px 12px; color: var(--ink); background: var(--panel); text-decoration: none; font-size: 12px; }
+      .about-action:hover { border-color: var(--ink); }
+      .portrait-toggle { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; cursor: pointer; }
+      .portrait-toggle input { accent-color: var(--ink); }
+      .portrait-frame { margin: 12px 0 0; }
+      .portrait-frame[hidden] { display: none; }
+      .portrait-frame img { display: block; width: 100%; height: 285px; object-fit: cover; object-position: center 28%; filter: grayscale(1); border: 1px solid var(--line); }
+      .portrait-frame figcaption { margin-top: 6px; color: var(--muted); font-size: 10px; }
+      .detail-list { margin-top: 10px; }
+      .detail-row { display: grid; grid-template-columns: minmax(125px, .7fr) minmax(0, 2fr); gap: 18px; padding: 16px 0; border-bottom: 1px dotted var(--line); }
+      .detail-date, .detail-org { color: var(--muted); font-size: 11px; }
+      .detail-title { margin: 0; font-size: 14px; font-weight: 700; }
+      .detail-note { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+      .ram-columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 24px; }
+      .ram-column { min-width: 0; padding: 0 24px; border-right: 1px solid var(--line); }
+      .ram-column:first-child { padding-left: 0; }
+      .ram-column:last-child { padding-right: 0; border-right: 0; }
+      .ram-column h3 { margin: 0 0 13px; color: var(--muted); font-size: 11px; letter-spacing: .1em; }
+      .ram-item { margin-top: 10px; line-height: 1.55; }
+      .ram-item strong, .ram-item span { display: block; }
+      .ram-item strong { font-size: 13px; font-weight: 650; }
+      .ram-item span { color: var(--muted); font-size: 12px; }
+
+      .section { padding: 49px 0 0; }
+      .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+      .section-head h2 { margin: 0; font-size: 12px; font-weight: 740; letter-spacing: .12em; }
+      .section-head p { margin: 0; color: var(--muted); font-size: 11px; }
+      .project-list { margin-top: 5px; }
+      .project { display: grid; grid-template-columns: 45px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 19px 0 18px; border-bottom: 1px dotted var(--line); }
+      .project-num { color: var(--muted); font-size: 12px; }
+      .project h3 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -.035em; }
+      .project-desc { margin: 5px 0 9px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+      .tags { display: flex; flex-wrap: wrap; gap: 6px 13px; color: var(--muted); font-size: 10px; }
+      .project-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 9px; padding-top: 1px; font-size: 11px; white-space: nowrap; }
+      .project-actions a { color: var(--ink); }
+      .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; padding-top: 19px; }
+      .about-grid p { margin: 0; color: var(--muted); font-size: 12px; }
+      .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+      .fact { border: 1px solid var(--line); padding: 12px; }
+      .fact small { display: block; color: var(--muted); font-size: 10px; }
+      .fact strong { display: block; margin-top: 4px; font-size: 12px; font-weight: 650; }
+      .footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 60px; padding-top: 15px; border-top: 1px dotted var(--line); color: var(--muted); font-size: 11px; }
+      .socials { display: flex; flex-wrap: wrap; gap: 15px; }
+      .socials a { color: var(--ink); }
+
+      .terminal-launch { position: fixed; right: 22px; bottom: 20px; z-index: 7; display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 7px; padding: 10px 14px; background: var(--panel); color: var(--ink); box-shadow: 0 5px 20px rgb(0 0 0 / 5%); cursor: pointer; font-size: 12px; }
+      .terminal-launch:hover { border-color: var(--ink); }
+      .keycap { border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; color: var(--muted); font-size: 10px; }
+      .terminal-backdrop { position: fixed; inset: 0; z-index: 9; display: none; place-items: center; padding: 22px; background: rgb(0 0 0 / 13%); }
+      .terminal-backdrop.open { display: grid; }
+      .terminal { width: min(650px, 100%); min-height: 340px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); box-shadow: 0 24px 90px rgb(0 0 0 / 18%); }
+      .terminal-titlebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 13px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+      .window-dots { display: flex; gap: 5px; }
+      .window-dots i { width: 7px; height: 7px; display: block; border: 1px solid var(--line); border-radius: 50%; }
+      .terminal-title { flex: 1; margin-left: 8px; }
+      .terminal-close { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 11px; }
+      .terminal-body { flex: 1; min-height: 250px; max-height: min(56vh, 440px); overflow-y: auto; padding: 16px; font-size: 12px; line-height: 1.65; }
+      .welcome { color: var(--muted); }
+      .welcome strong { color: var(--ink); }
+      .terminal-line { margin-top: 12px; }
+      .terminal-line .command { color: var(--ink); }
+      .terminal-result { margin: 4px 0 0 16px; color: var(--muted); white-space: pre-wrap; }
+      .terminal-result a { color: var(--ink); }
+      .terminal-form { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--line); }
+      .terminal-form label { white-space: nowrap; }
+      .terminal-form input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12px; }
+      .terminal-form input::placeholder { color: #99968e; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+      @media (max-width: 650px) {
+        .wrap { width: calc(100% - 32px); }
+        .topbar-inner { min-height: 58px; }
+        .brand { font-size: 11px; }
+        .nav { gap: 12px; }
+        .nav a { font-size: 10px; }
+        .theme-toggle { width: 28px; height: 28px; }
+        .hero { padding-top: 57px; }
+        h1 { font-size: clamp(62px, 19vw, 96px); }
+        .role { margin-top: 24px; }
+        .bio { margin-top: 37px; }
+        .project { grid-template-columns: 34px minmax(0, 1fr); }
+        .project-actions { grid-column: 2; justify-content: start; padding-top: 0; }
+        .about-grid { grid-template-columns: 1fr; }
+        .about-intro-grid { grid-template-columns: 1fr; }
+        .portrait-frame { max-width: 220px; }
+        .detail-row { grid-template-columns: 1fr; gap: 4px; }
+        .ram-columns { grid-template-columns: 1fr; gap: 20px; }
+        .ram-column, .ram-column:first-child, .ram-column:last-child { padding: 0 0 17px; border-right: 0; border-bottom: 1px solid var(--line); }
+        .ram-column:last-child { padding-bottom: 0; border-bottom: 0; }
+        .footer { flex-direction: column; }
+        .terminal-launch { right: 12px; bottom: 12px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner wrap">
+        <a class="brand" href="/home/"><strong>michel_habre</strong> <span>~/ portfolio</span></a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="/home/" aria-current="page">home</a>
+          <a href="/about/">about</a>
+          <a href="/projects/">projects</a>
+          <a href="/resume.pdf" target="_blank" rel="noopener">resume</a>
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">◐</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap" id="home">
+      <section class="hero" aria-labelledby="name-heading">
+        <p class="version">PORTFOLIO / 2026</p>
+        <h1 id="name-heading">Michel<br />Habre<span class="cursor" aria-hidden="true"></span></h1>
+        <div class="role">a <span>computer science student</span><br />&amp; <span>AI builder.</span></div>
+        <div class="bio">
+          <p class="prompt-label"><b>$ whoami</b></p>
+          <p>I’m Michel, a Computer Science student at Concordia University in Montréal. My interest in computer science started with Minecraft redstone: I loved building complicated circuits and finding ways to automate things.</p>
+          <p>When I started coding and making tools to solve everyday problems, I realized I wanted to keep turning problems into working systems. That’s what draws me to AI projects like <a href="https://course-cracker-ai--michhabre.replit.app/" target="_blank" rel="noreferrer">Course-Cracker AI</a> and Poker-Pro-AI.</p>
+          <p>Before university, I spent a short placement with the IT team at Schneider Electric, where I supported troubleshooting and laptop deployment. I’m now looking for a software development internship for Summer 2027, with Montréal as my preferred location.</p>
+          <p>I work in an organized, efficient way and like taking an idea from problem to solution. Outside coding, I’m into video games, sports, and card games. Here’s my <a href="/resume.pdf" target="_blank" rel="noopener">resume</a>.</p>
+        </div>
+        <div class="location">Montréal, Québec · Canada</div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-heading">
+        <div class="section-head"><h2 id="projects-heading">FEATURED PROJECTS</h2><p>type <code>projects</code> in the terminal for details</p></div>
+        <div class="project-list">
+          <article class="project">
+            <div class="project-num">01</div>
+            <div><h3>Poker-Pro-AI</h3><p class="project-desc">An in-progress, modular poker decision engine designed for authorized simulations and training, with the core engine kept independent from its interface.</p><div class="tags"><span>python</span><span>AI</span><span>strategy</span><span>in development</span></div></div>
+            <div class="project-actions"><a href="https://github.com/MichelHabre/Poker-Pro-AI" target="_blank" rel="noreferrer">source ↗</a></div>
+          </article>
+          <article class="project">
+            <div class="project-num">02</div>
+            <div><h3>Course-Cracker AI</h3><p class="project-desc">Turn university notes into interactive practice quizzes with AI-generated explanations.</p><div class="tags"><span>react</span><span>typescript</span><span>node.js</span><span>AI</span></div></div>
+            <div class="project-actions"><a href="https://course-cracker-ai--michhabre.replit.app/" target="_blank" rel="noreferrer">demo ↗</a><a href="https://github.com/MichelHabre/coursecrackerai" target="_blank" rel="noreferrer">source ↗</a></div>
+          </article>
+          <article class="project">
+            <div class="project-num">03</div>
+            <div><h3>Vitalyn Chatbot</h3><p class="project-desc">A chatbot prototype and web project. Explore the live demo or browse the source repository.</p><div class="tags"><span>javascript</span><span>web development</span></div></div>
+            <div class="project-actions"><a href="https://vitalyn-chatbot.vercel.app/" target="_blank" rel="noreferrer">demo ↗</a><a href="https://github.com/MichelHabre/vitalyn-chatbot" target="_blank" rel="noreferrer">source ↗</a></div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>© 2026 Michel Habre · built with curiosity</span>
+        <div class="socials"><a href="https://github.com/MichelHabre" target="_blank" rel="noreferrer">github ↗</a><a href="https://www.linkedin.com/in/michel-habre-71bb3a327/" target="_blank" rel="noreferrer">linkedin ↗</a></div>
+      </footer>
+    </main>
+
+    <main class="wrap" id="about-view" aria-labelledby="about-title">
+      <section class="about-intro">
+        <p class="version">ABOUT / 2026</p>
+        <div class="about-intro-grid">
+          <div>
+            <h1 id="about-title">hi, I’m Michel.</h1>
+            <div class="about-copy">
+              <p>I like building things end-to-end that solve a real problem. My interest in Computer Science started with <strong>Minecraft redstone</strong>: I loved creating complicated circuits and automating tasks. When I began coding tools for everyday problems, I found the same idea at a bigger scale—understand the problem, design a system, and make it work.</p>
+              <p>I’m studying Computer Science at Concordia University and working toward a 2029 graduation. I’m especially interested in AI-powered products and software that makes problem-solving easier. I work in an organized, efficient way and like taking ideas from a rough first version to something useful.</p>
+              <p>Right now I’m building <strong>Course-Cracker AI</strong>, which turns university notes into interactive practice, and <strong>Poker-Pro-AI</strong>, a modular decision engine for authorized simulations and training. Outside of coding, I’m into video games, sports, and card games.</p>
+            </div>
+            <div class="about-actions">
+              <a class="about-action" href="/resume.pdf" target="_blank" rel="noopener">open resume (PDF)</a>
+            </div>
+          </div>
+          <aside class="portrait-panel">
+            <label class="portrait-toggle" for="portrait-toggle"><input id="portrait-toggle" type="checkbox" aria-controls="portrait-frame" /> show portrait</label>
+            <figure class="portrait-frame" id="portrait-frame" hidden>
+              <img src="/portrait.jpg" alt="Black-and-white portrait of Michel Habre wearing a suit and white shirt." />
+              <figcaption>portrait.jpg</figcaption>
+            </figure>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="experience-heading">
+        <div class="section-head"><h2 id="experience-heading">EXPERIENCE</h2><p>learning by doing</p></div>
+        <div class="detail-list">
+          <article class="detail-row"><div class="detail-date">JUN 2023 · 2 WEEKS</div><div><h3 class="detail-title">IT Support Student Intern</h3><div class="detail-org">Schneider Electric · Dubai, UAE</div><p class="detail-note">Helped troubleshoot hardware and software issues, supported laptop imaging and deployment, and completed introductory C++ training with the IT team.</p></div></article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="education-heading">
+        <div class="section-head"><h2 id="education-heading">EDUCATION</h2><p>curious by default</p></div>
+        <div class="detail-list">
+          <article class="detail-row"><div class="detail-date">2025 — 2029</div><div><h3 class="detail-title">Bachelor of Computer Science</h3><div class="detail-org">Concordia University · Montréal, Canada</div></div></article>
+          <article class="detail-row"><div class="detail-date">2025</div><div><h3 class="detail-title">French Baccalaureate · Très bien</h3><div class="detail-org">Lycée Français International Georges Pompidou · Dubai, UAE</div><p class="detail-note">17/20 · Highest honours</p></div></article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="community-heading">
+        <div class="section-head"><h2 id="community-heading">COMMUNITY</h2><p>organizing, playing, showing up</p></div>
+        <div class="detail-list">
+          <article class="detail-row"><div class="detail-date">SCHOOL EVENT</div><div><h3 class="detail-title">Mufti Day Organizer</h3><div class="detail-org">Lycée Français International Georges Pompidou</div><p class="detail-note">Coordinated scheduling, communications, and on-site logistics for a school-wide event supporting awareness and fundraising for children’s causes.</p></div></article>
+          <article class="detail-row"><div class="detail-date">4 YEARS · 2 YEARS</div><div><h3 class="detail-title">Club Sports</h3><div class="detail-org">Volleyball · Football</div><p class="detail-note">Four years of volleyball and two years of football.</p></div></article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="ram-heading">
+        <div class="section-head"><h2 id="ram-heading">## RAM</h2></div>
+        <div class="ram-columns">
+          <section class="ram-column" aria-label="Games">
+            <h3>&gt; GAMES</h3>
+            <div class="ram-item"><strong>Rainbow Six Siege</strong></div>
+            <div class="ram-item"><strong>Minecraft</strong></div>
+            <div class="ram-item"><strong>Rocket League</strong></div>
+          </section>
+          <section class="ram-column" aria-label="Music">
+            <h3>&gt; MUSIC</h3>
+            <div class="ram-item"><strong>Right My Wrongs</strong><span>Bryson Tiller</span></div>
+            <div class="ram-item"><strong>Love You Better</strong><span>Future</span></div>
+            <div class="ram-item"><strong>Uuugly</strong><span>Drake</span></div>
+            <div class="ram-item"><strong>Un-Thinkable</strong><span>Alicia Keys</span></div>
+            <div class="ram-item"><strong>Pink Matter</strong><span>Frank Ocean</span></div>
+            <div class="ram-item"><strong>Superpowers</strong><span>Daniel Caesar</span></div>
+          </section>
+          <section class="ram-column" aria-label="Fitness">
+            <h3>&gt; FITNESS</h3>
+            <div class="ram-item"><strong>Hybrid training</strong><span>strength + running</span></div>
+            <div class="ram-item"><strong>Next goal</strong><span>sub-20-minute 5K</span></div>
+          </section>
+          <section class="ram-column" aria-label="Others">
+            <h3>&gt; OTHERS</h3>
+            <div class="ram-item"><strong>Poker</strong></div>
+            <div class="ram-item"><strong>Strategy games</strong></div>
+            <div class="ram-item"><strong>Rubik’s cubes</strong></div>
+          </section>
+        </div>
+      </section>
+
+      <footer class="footer"><span>© 2026 Michel Habre · built with curiosity</span><div class="socials"><a href="https://github.com/MichelHabre" target="_blank" rel="noreferrer">github ↗</a><a href="https://www.linkedin.com/in/michel-habre-71bb3a327/" target="_blank" rel="noreferrer">linkedin ↗</a></div></footer>
+    </main>
+
+    <button class="terminal-launch" type="button" aria-haspopup="dialog" aria-controls="terminal-modal"><span aria-hidden="true">&gt;_</span><span>terminal</span><span class="keycap">⌘K</span></button>
+
+    <div class="terminal-backdrop" id="terminal-modal" aria-hidden="true">
+      <section class="terminal" role="dialog" aria-modal="true" aria-labelledby="terminal-title">
+        <div class="terminal-titlebar">
+          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="terminal-title" id="terminal-title">michel_habre — interactive shell</span>
+          <button class="terminal-close" type="button" aria-label="Close terminal">close esc</button>
+        </div>
+        <div class="terminal-body" id="terminal-output" aria-live="polite">
+          <div class="welcome"><strong>michel_habre :: interactive shell</strong><br />Use <b>help</b> to see commands · <b>Tab</b> autocompletes · <b>Esc</b> closes</div>
+        </div>
+        <form class="terminal-form" id="terminal-form">
+          <label for="terminal-input">~/ $</label>
+          <input id="terminal-input" name="command" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command" placeholder="try help or projects" />
+        </form>
+      </section>
+    </div>
+
+    <script>
+      const modal = document.querySelector('#terminal-modal');
+      const terminalInput = document.querySelector('#terminal-input');
+      const terminalOutput = document.querySelector('#terminal-output');
+      const terminalForm = document.querySelector('#terminal-form');
+      const openTerminal = document.querySelector('.terminal-launch');
+      const closeTerminal = document.querySelector('.terminal-close');
+      const themeButton = document.querySelector('.theme-toggle');
+      const portraitToggle = document.querySelector('#portrait-toggle');
+      const portraitFrame = document.querySelector('#portrait-frame');
+      const commandNames = ['help', 'whoami', 'ls', 'projects', 'about', 'contact', 'github', 'linkedin', 'resume', 'theme', 'clear', 'exit', 'project pokerproai', 'project coursecracker', 'project vitalyn'];
+      const commandHelp = [
+        'NAVIGATION',
+        '  help                 show available commands',
+        '  ls                   list portfolio sections',
+        '  cd projects          jump to featured projects',
+        '  cd about             jump to about me',
+        '',
+        'INFO',
+        '  whoami               a quick intro',
+        '  resume               open my resume PDF',
+        '  projects             list featured projects',
+        '  project pokerproai   Poker-Pro-AI details',
+        '  project coursecracker  Course-Cracker AI details',
+        '  project vitalyn      Vitalyn Chatbot details',
+        '  about                education and focus',
+        '  contact              find me on GitHub and LinkedIn',
+        '',
+        'SOCIALS',
+        '  github               open my GitHub profile',
+        '  linkedin             open my LinkedIn profile',
+        '',
+        'MISC',
+        '  theme [light|dark]   switch appearance',
+        '  clear                clear terminal output',
+        '  exit                 close terminal'
+      ].join('\n');
+
+      function syncPageView() {
+        const route = window.location.pathname.split('/').filter(Boolean).pop() || 'home';
+        const isAbout = route === 'about';
+        const isProjects = route === 'projects';
+        const wasAbout = document.documentElement.dataset.view === 'about';
+        const previousRoute = document.documentElement.dataset.route;
+        document.documentElement.dataset.view = isAbout ? 'about' : 'home';
+        document.documentElement.dataset.route = route;
+        document.querySelectorAll('.nav a[href^="/"]').forEach(link => link.removeAttribute('aria-current'));
+        document.querySelector(`.nav a[href="/${route}/"]`)?.setAttribute('aria-current', 'page');
+        if (isAbout !== wasAbout || route !== previousRoute) {
+          window.scrollTo(0, 0);
+          if (isProjects) requestAnimationFrame(() => document.getElementById('projects')?.scrollIntoView());
+        }
+      }
+      document.querySelectorAll('.nav a[href^="/"]:not([href="/resume.pdf"])').forEach(link => {
+        link.addEventListener('click', event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          const destination = new URL(link.href);
+          if (destination.origin !== window.location.origin) return;
+          event.preventDefault();
+          if (destination.pathname !== window.location.pathname) history.pushState({}, '', destination.pathname);
+          syncPageView();
+        });
+      });
+      window.addEventListener('popstate', syncPageView);
+      syncPageView();
+      portraitToggle.addEventListener('change', () => {
+        portraitFrame.hidden = !portraitToggle.checked;
+      });
+
+      function showTerminal() {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        terminalInput.focus();
+      }
+      function hideTerminal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        openTerminal.focus();
+      }
+      function addLine(command, result = '') {
+        const line = document.createElement('div');
+        line.className = 'terminal-line';
+        const prompt = document.createElement('div');
+        prompt.innerHTML = '<span class="command">~/ $ </span>';
+        const text = document.createElement('span');
+        text.textContent = command;
+        prompt.append(text);
+        line.append(prompt);
+        if (result) {
+          const output = document.createElement('div');
+          output.className = 'terminal-result';
+          output.textContent = result;
+          line.append(output);
+        }
+        terminalOutput.append(line);
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+      }
+      function addLinkResult(label, href) {
+        const line = document.createElement('div');
+        line.className = 'terminal-result';
+        const link = document.createElement('a');
+        link.href = href;
+        const isResume = new URL(href, window.location.href).pathname === '/resume.pdf';
+        if (isResume) {
+          link.target = '_blank';
+          link.rel = 'noopener';
+        } else {
+          link.target = '_blank';
+          link.rel = 'noreferrer';
+        }
+        link.textContent = label + ' ↗';
+        line.append(link);
+        terminalOutput.append(line);
+        terminalOutput.scrollTop = terminalOutput.scrollHeight;
+      }
+      function execute(raw) {
+        const value = raw.trim();
+        if (!value) return;
+        const normalized = value.toLowerCase();
+        addLine(value);
+        if (normalized === 'clear') {
+          terminalOutput.innerHTML = '<div class="welcome"><strong>michel_habre :: interactive shell</strong><br />Use <b>help</b> to see commands · <b>Tab</b> autocompletes · <b>Esc</b> closes</div>';
+        } else if (normalized === 'help') {
+          addLine('', commandHelp);
+        } else if (normalized === 'whoami') {
+          addLine('', 'I’m Michel, a Concordia Computer Science student. Minecraft redstone sparked my interest in automation; now I build software and AI projects to solve problems.');
+        } else if (normalized === 'ls' || normalized === 'ls projects') {
+          addLine('', 'about/\nprojects/\ncontact/\nresume.pdf\npoker-pro-ai\ncoursecracker-ai\nvitalyn-chatbot');
+        } else if (normalized === 'cd projects' || normalized === 'projects') {
+          window.location.hash = '#projects';
+          addLine('', 'Showing featured projects above. Try “project pokerproai”, “project coursecracker”, or “project vitalyn” for details.');
+        } else if (normalized === 'cd about' || normalized === 'about') {
+          window.location.hash = '#about';
+          addLine('', 'Computer Science at Concordia · started with Minecraft redstone and automation · interested in AI projects, video games, sports, and card games.');
+        } else if (normalized === 'resume') {
+          addLine('', 'Download my current resume:');
+          addLinkResult('Michel Habre resume (PDF)', '/resume.pdf');
+        } else if (normalized === 'project pokerproai' || normalized === 'project poker-pro-ai') {
+          addLine('', 'Poker-Pro-AI is an in-progress modular decision engine for authorized poker simulations and training. The strategy engine is being designed independently from its interface and input layer.');
+          addLinkResult('source code', 'https://github.com/MichelHabre/Poker-Pro-AI');
+        } else if (normalized === 'project coursecracker' || normalized === 'project course-cracker' || normalized === 'project coursecracker-ai') {
+          addLine('', 'Course-Cracker AI turns university notes into interactive practice quizzes with AI-generated explanations.');
+          addLinkResult('live demo', 'https://course-cracker-ai--michhabre.replit.app/');
+          addLinkResult('source code', 'https://github.com/MichelHabre/coursecrackerai');
+        } else if (normalized === 'project vitalyn') {
+          addLine('', 'Vitalyn Chatbot is a chatbot prototype and web project.');
+          addLinkResult('live demo', 'https://vitalyn-chatbot.vercel.app/');
+          addLinkResult('source code', 'https://github.com/MichelHabre/vitalyn-chatbot');
+        } else if (normalized === 'contact' || normalized === 'socials') {
+          addLine('', 'Reach me through GitHub or LinkedIn:');
+          addLinkResult('GitHub', 'https://github.com/MichelHabre');
+          addLinkResult('LinkedIn', 'https://www.linkedin.com/in/michel-habre-71bb3a327/');
+        } else if (normalized === 'github') {
+          addLine('', 'Opening GitHub profile.');
+          addLinkResult('MichelHabre on GitHub', 'https://github.com/MichelHabre');
+        } else if (normalized === 'linkedin') {
+          addLine('', 'Opening LinkedIn profile.');
+          addLinkResult('Michel Habre on LinkedIn', 'https://www.linkedin.com/in/michel-habre-71bb3a327/');
+        } else if (normalized === 'theme dark') {
+          document.documentElement.dataset.theme = 'dark';
+          themeButton.setAttribute('aria-label', 'Switch to light theme');
+          addLine('', 'Dark theme enabled.');
+        } else if (normalized === 'theme light') {
+          document.documentElement.dataset.theme = 'light';
+          themeButton.setAttribute('aria-label', 'Switch to dark theme');
+          addLine('', 'Light theme enabled.');
+        } else if (normalized === 'exit' || normalized === 'close') {
+          hideTerminal();
+        } else {
+          addLine('', 'command not found: ' + value + ' · type “help” to see available commands');
+        }
+      }
+
+      openTerminal.addEventListener('click', showTerminal);
+      closeTerminal.addEventListener('click', hideTerminal);
+      modal.addEventListener('click', event => { if (event.target === modal) hideTerminal(); });
+      terminalForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const command = terminalInput.value;
+        terminalInput.value = '';
+        execute(command);
+      });
+      terminalInput.addEventListener('keydown', event => {
+        if (event.key === 'Tab') {
+          event.preventDefault();
+          const prefix = terminalInput.value.toLowerCase();
+          const match = commandNames.find(item => item.startsWith(prefix));
+          if (match) terminalInput.value = match;
+        }
+      });
+      document.addEventListener('keydown', event => {
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); showTerminal(); }
+        if (event.key === 'Escape' && modal.classList.contains('open')) hideTerminal();
+      });
+      themeButton.addEventListener('click', () => {
+        const dark = document.documentElement.dataset.theme !== 'dark';
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        themeButton.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+      });
+    </script>
+  </body>
+</html>
