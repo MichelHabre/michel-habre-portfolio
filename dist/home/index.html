@@ -195,7 +195,7 @@
         <div class="bio">
           <p class="prompt-label"><b>$ whoami</b></p>
           <p>I’m Michel, a Computer Science student at Concordia University in Montréal. My interest in computer science started with Minecraft redstone: I loved building complicated circuits and finding ways to automate things.</p>
-          <p>When I started coding and making tools to solve everyday problems, I realized I wanted to keep turning problems into working systems. That’s what draws me to AI projects like <a href="https://course-cracker-ai--michhabre.replit.app/" target="_blank" rel="noreferrer">Course-Cracker AI</a> and Poker-Pro-AI.</p>
+          <p>When I started coding and making tools to solve everyday problems, I realized I wanted to keep turning problems into working systems. That’s what draws me to AI projects like <a href="https://course-cracker-ai--michhabre.replit.app/" target="_blank" rel="noreferrer">Course-Cracker AI</a> and work on a stealth AI startup.</p>
           <p>Before university, I spent a short placement with the IT team at Schneider Electric, where I supported troubleshooting and laptop deployment. I’m now looking for a software development internship for Summer 2027, with Montréal as my preferred location.</p>
           <p>I work in an organized, efficient way and like taking an idea from problem to solution. Outside coding, I’m into video games, sports, and card games. Here’s my <a href="/resume.pdf" target="_blank" rel="noopener">resume</a>.</p>
         </div>
@@ -207,13 +207,13 @@
         <div class="project-list">
           <article class="project">
             <div class="project-num">01</div>
-            <div><h3>Poker-Pro-AI</h3><p class="project-desc">An in-progress, modular poker decision engine designed for authorized simulations and training, with the core engine kept independent from its interface.</p><div class="tags"><span>python</span><span>AI</span><span>strategy</span><span>in development</span></div></div>
-            <div class="project-actions"><a href="https://github.com/MichelHabre/Poker-Pro-AI" target="_blank" rel="noreferrer">source ↗</a></div>
+            <div><h3>Stealth AI Startup</h3><p class="project-desc">Building a modular Python engine for simulation and decision-making. The research and source code are private.</p><div class="tags"><span>Python</span><span>AI</span><span>simulation</span></div></div>
+            <div class="project-actions"><span>Private research project</span></div>
           </article>
           <article class="project">
             <div class="project-num">02</div>
             <div><h3>Course-Cracker AI</h3><p class="project-desc">Turn university notes into interactive practice quizzes with AI-generated explanations.</p><div class="tags"><span>react</span><span>typescript</span><span>node.js</span><span>AI</span></div></div>
-            <div class="project-actions"><a href="https://course-cracker-ai--michhabre.replit.app/" target="_blank" rel="noreferrer">demo ↗</a><a href="https://github.com/MichelHabre/coursecrackerai" target="_blank" rel="noreferrer">source ↗</a></div>
+            <div class="project-actions"><a href="https://course-cracker-ai--michhabre.replit.app/" target="_blank" rel="noreferrer">demo ↗</a><a href="https://github.com/MichelHabre/coursecrackerai" target="_blank" rel="noreferrer">Project overview ↗</a></div>
           </article>
           <article class="project">
             <div class="project-num">03</div>
@@ -238,7 +238,7 @@
             <div class="about-copy">
               <p>I like building things end-to-end that solve a real problem. My interest in Computer Science started with <strong>Minecraft redstone</strong>: I loved creating complicated circuits and automating tasks. When I began coding tools for everyday problems, I found the same idea at a bigger scale—understand the problem, design a system, and make it work.</p>
               <p>I’m studying Computer Science at Concordia University and working toward a 2029 graduation. I’m especially interested in AI-powered products and software that makes problem-solving easier. I work in an organized, efficient way and like taking ideas from a rough first version to something useful.</p>
-              <p>Right now I’m building <strong>Course-Cracker AI</strong>, which turns university notes into interactive practice, and <strong>Poker-Pro-AI</strong>, a modular decision engine for authorized simulations and training. Outside of coding, I’m into video games, sports, and card games.</p>
+              <p>Right now I’m building <strong>Course-Cracker AI</strong>, which turns university notes into interactive practice, and a <strong>Stealth AI Startup</strong> focused on simulation and decision-making. Outside of coding, I’m into video games, sports, and card games.</p>
             </div>
             <div class="about-actions">
               <a class="about-action" href="/resume.pdf" target="_blank" rel="noopener">open resume (PDF)</a>
@@ -341,7 +341,7 @@
       const themeButton = document.querySelector('.theme-toggle');
       const portraitToggle = document.querySelector('#portrait-toggle');
       const portraitFrame = document.querySelector('#portrait-frame');
-      const commandNames = ['help', 'whoami', 'ls', 'projects', 'about', 'contact', 'github', 'linkedin', 'resume', 'theme', 'clear', 'exit', 'project pokerproai', 'project coursecracker', 'project vitalyn'];
+      const commandNames = ['help', 'whoami', 'ls', 'projects', 'about', 'contact', 'github', 'linkedin', 'resume', 'theme', 'clear', 'exit', 'project stealth', 'project coursecracker', 'project vitalyn'];
       const commandHelp = [
         'NAVIGATION',
         '  help                 show available commands',
@@ -353,7 +353,7 @@
         '  whoami               a quick intro',
         '  resume               open my resume PDF',
         '  projects             list featured projects',
-        '  project pokerproai   Poker-Pro-AI details',
+        '  project stealth      Stealth AI Startup details',
         '  project coursecracker  Course-Cracker AI details',
         '  project vitalyn      Vitalyn Chatbot details',
         '  about                education and focus',
@@ -458,23 +458,22 @@
         } else if (normalized === 'whoami') {
           addLine('', 'I’m Michel, a Concordia Computer Science student. Minecraft redstone sparked my interest in automation; now I build software and AI projects to solve problems.');
         } else if (normalized === 'ls' || normalized === 'ls projects') {
-          addLine('', 'about/\nprojects/\ncontact/\nresume.pdf\npoker-pro-ai\ncoursecracker-ai\nvitalyn-chatbot');
+          addLine('', 'about/\nprojects/\ncontact/\nresume.pdf\nstealth-ai-startup\ncoursecracker-ai\nvitalyn-chatbot');
         } else if (normalized === 'cd projects' || normalized === 'projects') {
           window.location.hash = '#projects';
-          addLine('', 'Showing featured projects above. Try “project pokerproai”, “project coursecracker”, or “project vitalyn” for details.');
+          addLine('', 'Showing featured projects above. Try “project stealth”, “project coursecracker”, or “project vitalyn” for details.');
         } else if (normalized === 'cd about' || normalized === 'about') {
           window.location.hash = '#about';
           addLine('', 'Computer Science at Concordia · started with Minecraft redstone and automation · interested in AI projects, video games, sports, and card games.');
         } else if (normalized === 'resume') {
           addLine('', 'Download my current resume:');
           addLinkResult('Michel Habre resume (PDF)', '/resume.pdf');
-        } else if (normalized === 'project pokerproai' || normalized === 'project poker-pro-ai') {
-          addLine('', 'Poker-Pro-AI is an in-progress modular decision engine for authorized poker simulations and training. The strategy engine is being designed independently from its interface and input layer.');
-          addLinkResult('source code', 'https://github.com/MichelHabre/Poker-Pro-AI');
+        } else if (normalized === 'project stealth' || normalized === 'project stealth-ai') {
+          addLine('', 'Stealth AI Startup: building a modular Python engine for simulation and decision-making. Private research project.');
         } else if (normalized === 'project coursecracker' || normalized === 'project course-cracker' || normalized === 'project coursecracker-ai') {
           addLine('', 'Course-Cracker AI turns university notes into interactive practice quizzes with AI-generated explanations.');
           addLinkResult('live demo', 'https://course-cracker-ai--michhabre.replit.app/');
-          addLinkResult('source code', 'https://github.com/MichelHabre/coursecrackerai');
+          addLinkResult('Project overview', 'https://github.com/MichelHabre/coursecrackerai');
         } else if (normalized === 'project vitalyn') {
           addLine('', 'Vitalyn Chatbot is a chatbot prototype and web project.');
           addLinkResult('live demo', 'https://vitalyn-chatbot.vercel.app/');
