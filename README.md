@@ -6,7 +6,7 @@ Computer Science student at Concordia University in Montréal, interested in AI 
 
 ## Featured projects
 
-- **Poker-Pro-AI** — A modular poker decision engine for authorized simulations and training.
+- **Stealth AI Startup** — A private research project building a modular Python engine for simulation and decision-making.
 - **Course-Cracker AI** — Turns university notes into interactive practice with AI-generated explanations.
 - **Vitalyn Chatbot** — A conversational assistant prototype.
 
